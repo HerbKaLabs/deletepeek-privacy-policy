@@ -6,24 +6,26 @@
 <meta name="description" content="Official DeletePeek Privacy Policy by HerbKa Labs.">
 <title>DeletePeek – Privacy Policy | HerbKa Labs</title>
 <style>
-:root { color-scheme: light; --ink:#17202a; --muted:#5b6573; --line:#e5e9ef; --accent:#78d64b; }
-* { box-sizing:border-box; }
-body { margin:0; background:#f5f7fa; color:var(--ink); font:16px/1.75 system-ui,-apple-system,"Segoe UI",Arial,sans-serif; }
-main { max-width:900px; margin:36px auto; padding:0 18px; }
-header,.policy { background:#fff; border:1px solid var(--line); border-radius:16px; padding:28px; }
-header { margin-bottom:18px; }
-h1 { margin:0 0 8px; font-size:clamp(26px,4vw,36px); line-height:1.2; }
-h2 { margin:30px 0 10px; padding-bottom:7px; border-bottom:1px solid var(--line); font-size:20px; }
-p { margin:10px 0; }
-.meta { color:var(--muted); font-size:14px; }
-.lang { margin-top:34px; padding-top:10px; border-top:3px solid var(--accent); }
-.ar { direction:rtl; text-align:right; font-family:Tahoma,Arial,sans-serif; }
-.ar h2 { text-align:right; }
-.ar p,.ar li { line-height:2; }
-ul { padding-inline-start:26px; }
-a { color:#1769aa; }
-footer { color:var(--muted); text-align:center; font-size:13px; padding:20px; }
-@media(max-width:600px) { header,.policy { padding:20px; } main { margin:16px auto; } }
+:root{color-scheme:light;--ink:#17202a;--muted:#5b6573;--line:#e3e8ef;--accent:#78d64b}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:900px;margin:32px auto;padding:0 18px}
+header,.policy{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+header{margin-bottom:18px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 8px}
+.meta{font-size:14px;color:var(--muted)}
+a{color:#1769aa}
+.policy-section{padding-top:4px}
+.policy-section+.policy-section{margin-top:38px;padding-top:26px;border-top:3px solid var(--accent)}
+h2{font-size:20px;line-height:1.4;margin:26px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+p{margin:10px 0}
+ul{margin:8px 0 16px;padding-inline-start:26px}
+li{padding-inline-start:3px;margin:5px 0}
+.ar{direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif}
+.ar h2{text-align:right}
+.ar p,.ar li{line-height:2}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:600px){main{margin:14px auto}header,.policy{padding:19px}h2{font-size:18px}}
 </style>
 </head>
 <body>
@@ -33,11 +35,8 @@ footer { color:var(--muted); text-align:center; font-size:13px; padding:20px; }
 <div><strong>HerbKa Labs</strong> · <a href="mailto:herbkalabs.support@gmail.com">herbkalabs.support@gmail.com</a></div>
 <div class="meta">Effective date: December 10, 2026</div>
 </header>
-<section class="policy">
-<div class="lang en">
-<h2>English Version</h2>
-<p>DeletePeek – Privacy Policy</p>
-<p>HerbKa Labs | herbkalabs.support@gmail.com | Effective date: December 10, 2026</p>
+<article class="policy">
+<section class="policy-section en" lang="en">
 <h2>English Version</h2>
 <h2>1. Introduction</h2>
 <p>HerbKa Labs (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) respects your privacy. This Policy explains how DeletePeek (&quot;the App&quot;) accesses, processes, and stores information. DeletePeek helps users keep a local record of supported WhatsApp Messenger text notifications. The App does not guarantee recovery of deleted messages.</p>
@@ -45,16 +44,18 @@ footer { color:var(--muted); text-align:center; font-size:13px; padding:20px; }
 <p>DeletePeek requires Android Notification Access for its core function. Before directing you to Android settings, the App explains why this access is needed. You must enable it yourself in Android settings, and you can revoke it at any time. Revoking access stops new notification capture; information already stored remains on your device until you delete it or it expires under your retention setting.</p>
 <p>Android delivers notification events to the App&#x27;s notification listener. The listener checks the source app&#x27;s package name and processes only WhatsApp Messenger (com.whatsapp). Events from other apps are discarded without processing their notification content. WhatsApp Business is not supported.</p>
 <p>For supported WhatsApp Messenger notifications, the App may store:</p>
-<p>Message text.</p>
-<p>Sender display name and chat or group name, as shown by WhatsApp. If a contact is not saved on your device, WhatsApp may show a phone number instead of a name; that number may therefore be stored and displayed.</p>
-<p>Whether the conversation is a group.</p>
-<p>The message timestamp.</p>
-<p>The time the message was saved by DeletePeek.</p>
-<p>The last time the message appeared in a notification.</p>
-<p>A possible-deletion status and its associated reason.</p>
-<p>A SHA-256 hash of the chat identifier and a SHA-256 message fingerprint calculated from the sender name, message timestamp, and message text, used to avoid saving the same chat or message twice.</p>
-<p>The time the chat was first seen and the time of its latest message.</p>
-<p>Technical records described in Section 5.</p>
+<ul>
+<li>Message text.</li>
+<li>Sender display name and chat or group name, as shown by WhatsApp. If a contact is not saved on your device, WhatsApp may show a phone number instead of a name; that number may therefore be stored and displayed.</li>
+<li>Whether the conversation is a group.</li>
+<li>The message timestamp.</li>
+<li>The time the message was saved by DeletePeek.</li>
+<li>The last time the message appeared in a notification.</li>
+<li>A possible-deletion status and its associated reason.</li>
+<li>A SHA-256 hash of the chat identifier and a SHA-256 message fingerprint calculated from the sender name, message timestamp, and message text, used to avoid saving the same chat or message twice.</li>
+<li>The time the chat was first seen and the time of its latest message.</li>
+<li>Technical records described in Section 5.</li>
+</ul>
 <p>The App ignores your own outgoing messages and messages containing attachments. It does not collect or recover photos, videos, voice notes, or other attachment content. Attachments are recognised from the notification&#x27;s attachment data, or from media labels that start with an emoji or are written in English or Arabic; a media label written in another language without an emoji may be saved as text. The App cannot capture messages that WhatsApp does not show in a notification, or whose text WhatsApp hides from the notification. The notification key and notification-posted timestamp are not stored in the database.</p>
 <p>DeletePeek relies only on information made available through Android notifications. It does not access WhatsApp&#x27;s private databases, bypass encryption, or retrieve messages that were never available in a supported notification.</p>
 <h2>3. How information is used</h2>
@@ -90,8 +91,8 @@ footer { color:var(--muted); text-align:center; font-size:13px; padding:20px; }
 <p>HerbKa Labs</p>
 <p>herbkalabs.support@gmail.com</p>
 <p>Because DeletePeek does not send your stored message or conversation data to us, we cannot view or remotely delete that locally stored information. You can delete it using the controls in the App, clear the App&#x27;s storage in Android settings, or uninstall the App.</p>
-</div>
-<div class="lang ar" lang="ar" dir="rtl">
+</section>
+<section class="policy-section ar" lang="ar" dir="rtl">
 <h2>النسخة العربية</h2>
 <h2>1. مقدمة</h2>
 <p>تحترم HerbKa Labs خصوصيتك. توضح هذه السياسة كيفية وصول تطبيق DeletePeek إلى المعلومات ومعالجتها وتخزينها. يساعد التطبيق المستخدمين على الاحتفاظ بسجل محلي للرسائل النصية المدعومة التي تظهر في إشعارات WhatsApp Messenger. ولا يضمن التطبيق استعادة الرسائل المحذوفة.</p>
@@ -99,16 +100,18 @@ footer { color:var(--muted); text-align:center; font-size:13px; padding:20px; }
 <p>يحتاج DeletePeek إلى صلاحية الوصول إلى الإشعارات في Android لتقديم وظيفته الأساسية. قبل توجيهك إلى إعدادات Android، يوضح التطبيق سبب الحاجة إلى هذه الصلاحية. ويجب عليك تفعيلها بنفسك من إعدادات Android، ويمكنك إلغاؤها في أي وقت. يؤدي إلغاء الصلاحية إلى إيقاف التقاط الإشعارات الجديدة، بينما تظل المعلومات المحفوظة بالفعل على جهازك حتى تحذفها أو تنتهي مدة الاحتفاظ المحددة لها.</p>
 <p>يستقبل مستمع الإشعارات أحداث الإشعارات التي يرسلها Android. ويتحقق من اسم حزمة التطبيق المصدر، ولا يعالج إلا إشعارات WhatsApp Messenger (`com.whatsapp`). أما أحداث إشعارات التطبيقات الأخرى فيتم تجاهلها دون معالجة محتوى إشعاراتها. تطبيق WhatsApp Business غير مدعوم.</p>
 <p>بالنسبة إلى إشعارات WhatsApp Messenger المدعومة، قد يحفظ التطبيق:</p>
-<p>نص الرسالة.</p>
-<p>اسم المرسل واسم المحادثة أو المجموعة كما يعرضهما WhatsApp. إذا لم يكن الرقم محفوظًا ضمن جهات الاتصال على جهازك، فقد يعرض WhatsApp رقم الهاتف بدلًا من الاسم، وبالتالي قد يُحفظ هذا الرقم ويظهر داخل التطبيق.</p>
-<p>ما إذا كانت المحادثة جماعية.</p>
-<p>توقيت الرسالة.</p>
-<p>وقت حفظ الرسالة بواسطة DeletePeek.</p>
-<p>آخر وقت ظهرت فيه الرسالة ضمن إشعار.</p>
-<p>حالة احتمالية حذف الرسالة والسبب المرتبط بها.</p>
-<p>بصمة SHA-256 لمعرّف المحادثة، وبصمة SHA-256 للرسالة محسوبة من اسم المرسل وتوقيت الرسالة ونصها، لتجنّب حفظ المحادثة أو الرسالة مرتين.</p>
-<p>وقت أول ظهور للمحادثة ووقت آخر رسالة فيها.</p>
-<p>السجلات التقنية الموضحة في القسم الخامس.</p>
+<ul>
+<li>نص الرسالة.</li>
+<li>اسم المرسل واسم المحادثة أو المجموعة كما يعرضهما WhatsApp. إذا لم يكن الرقم محفوظًا ضمن جهات الاتصال على جهازك، فقد يعرض WhatsApp رقم الهاتف بدلًا من الاسم، وبالتالي قد يُحفظ هذا الرقم ويظهر داخل التطبيق.</li>
+<li>ما إذا كانت المحادثة جماعية.</li>
+<li>توقيت الرسالة.</li>
+<li>وقت حفظ الرسالة بواسطة DeletePeek.</li>
+<li>آخر وقت ظهرت فيه الرسالة ضمن إشعار.</li>
+<li>حالة احتمالية حذف الرسالة والسبب المرتبط بها.</li>
+<li>بصمة SHA-256 لمعرّف المحادثة، وبصمة SHA-256 للرسالة محسوبة من اسم المرسل وتوقيت الرسالة ونصها، لتجنّب حفظ المحادثة أو الرسالة مرتين.</li>
+<li>وقت أول ظهور للمحادثة ووقت آخر رسالة فيها.</li>
+<li>السجلات التقنية الموضحة في القسم الخامس.</li>
+</ul>
 <p>يتجاهل التطبيق رسائلك الصادرة والرسائل التي تحتوي على مرفقات. ولا يجمع محتوى الصور أو الفيديوهات أو الرسائل الصوتية أو غيرها من المرفقات ولا يستعيدها. يتعرّف التطبيق على المرفقات من بيانات المرفق في الإشعار، أو من عناوين الوسائط التي تبدأ برمز تعبيري أو المكتوبة بالعربية أو الإنجليزية؛ وقد يُحفظ عنوان وسائط مكتوب بلغة أخرى دون رمز تعبيري كنص. ولا يستطيع التطبيق التقاط الرسائل التي لا يعرضها WhatsApp في إشعار، أو التي يُخفي WhatsApp نصها من الإشعار. كما لا يتم حفظ مفتاح الإشعار أو توقيت نشر الإشعار في قاعدة البيانات.</p>
 <p>يعتمد DeletePeek فقط على المعلومات التي يتيحها Android من خلال الإشعارات. ولا يصل إلى قواعد بيانات WhatsApp الخاصة، ولا يتجاوز التشفير، ولا يسترجع الرسائل التي لم تظهر في إشعار مدعوم.</p>
 <h2>3. كيفية استخدام المعلومات</h2>
@@ -144,8 +147,8 @@ footer { color:var(--muted); text-align:center; font-size:13px; padding:20px; }
 <p>HerbKa Labs</p>
 <p>herbkalabs.support@gmail.com</p>
 <p>نظرًا لأن DeletePeek لا يرسل بيانات الرسائل أو المحادثات المخزنة إلينا، فلا يمكننا الاطلاع على هذه البيانات المحلية أو حذفها عن بُعد. يمكنك حذفها باستخدام أدوات الحذف داخل التطبيق، أو مسح مساحة تخزين التطبيق من إعدادات Android، أو إلغاء تثبيت التطبيق.</p>
-</div>
 </section>
+</article>
 <footer>© HerbKa Labs · DeletePeek</footer>
 </main>
 </body>
