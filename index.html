@@ -25,128 +25,247 @@ li{padding-inline-start:3px;margin:5px 0}
 .ar h2{text-align:right}
 .ar p,.ar li{line-height:2}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+.doc-meta{margin:6px 0 4px;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+.doc-meta strong{color:var(--ink)}
+.doc-title{font-size:20px;font-weight:700;margin:14px 0 4px}
+code{font-family:Consolas,Menlo,monospace;font-size:.92em;background:#f1f4f8;border-radius:5px;padding:1px 5px;overflow-wrap:anywhere;unicode-bidi:isolate}
+.ar a[dir=ltr]{unicode-bidi:isolate}
+table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:15px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:start;vertical-align:top;overflow-wrap:anywhere}
+th{background:#f4f6f9}
+th:first-child,td:first-child{width:58%}
+.ar td,.ar th{line-height:1.9}
 @media(max-width:600px){main{margin:14px auto}header,.policy{padding:19px}h2{font-size:18px}}
+@media(max-width:600px){
+table,tbody,tr,td{display:block;width:100%}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tr{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+td,td:first-child{border:0;width:100%;padding:10px 14px}
+td+td{border-top:1px solid var(--line);background:#f9fafc}
+td::before{content:attr(data-label);display:block;font-size:13px;font-weight:700;color:var(--muted)}
+}
 </style>
 </head>
 <body>
 <main>
 <header>
 <h1>DeletePeek – Privacy Policy</h1>
-<div><strong>HerbKa Labs</strong> · <a href="mailto:herbkalabs.support@gmail.com">herbkalabs.support@gmail.com</a></div>
-<div class="meta">Effective date: December 10, 2026</div>
+<div class="meta doc-meta">
+<div><strong>App:</strong> DeletePeek (<code dir="ltr">com.herbkalabs.deletepeek</code>), version 1.2.3</div>
+<div><strong>Developer:</strong> HerbKa Labs</div>
+<div><strong>Privacy contact:</strong> <a href="mailto:herbkalabs.support@gmail.com" dir="ltr">herbkalabs.support@gmail.com</a></div>
+<div><strong>Effective date:</strong> December 23, 2026</div>
+</div>
 </header>
 <article class="policy">
-<section class="policy-section en" lang="en">
+<section class="policy-section en" lang="en" dir="ltr">
 <h2>English Version</h2>
-<h2>1. Introduction</h2>
-<p>HerbKa Labs (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) respects your privacy. This Policy explains how DeletePeek (&quot;the App&quot;) accesses, processes, and stores information. DeletePeek helps users keep a local record of supported WhatsApp Messenger text notifications. The App does not guarantee recovery of deleted messages.</p>
-<h2>2. Notification access and information handled</h2>
-<p>DeletePeek requires Android Notification Access for its core function. Before directing you to Android settings, the App explains why this access is needed. You must enable it yourself in Android settings, and you can revoke it at any time. Revoking access stops new notification capture; information already stored remains on your device until you delete it or it expires under your retention setting.</p>
-<p>Android delivers notification events to the App&#x27;s notification listener. The listener checks the source app&#x27;s package name and processes only WhatsApp Messenger (com.whatsapp). Events from other apps are discarded without processing their notification content. WhatsApp Business is not supported.</p>
-<p>For supported WhatsApp Messenger notifications, the App may store:</p>
+<h2>1. Summary</h2>
 <ul>
-<li>Message text.</li>
-<li>Sender display name and chat or group name, as shown by WhatsApp. If a contact is not saved on your device, WhatsApp may show a phone number instead of a name; that number may therefore be stored and displayed.</li>
-<li>Whether the conversation is a group.</li>
-<li>The message timestamp.</li>
-<li>The time the message was saved by DeletePeek.</li>
-<li>The last time the message appeared in a notification.</li>
-<li>A possible-deletion status and its associated reason.</li>
-<li>A SHA-256 hash of the chat identifier and a SHA-256 message fingerprint calculated from the sender name, message timestamp, and message text, used to avoid saving the same chat or message twice.</li>
-<li>The time the chat was first seen and the time of its latest message.</li>
-<li>Technical records described in Section 5.</li>
+<li>DeletePeek saves the text of new WhatsApp Messenger message notifications, with the sender's name, the chat name and the times, on your phone, only after you agree.</li>
+<li>The Android access it needs covers notifications from all apps. DeletePeek uses only those from WhatsApp Messenger.</li>
+<li>Saved messages are stored on your phone. The App has no feature that sends them to us or to anyone else.</li>
+<li>The App has Android's internet permission because it includes Google software for ads and purchases. Ads and purchases are turned off in version 1.2.3, and the code we wrote does not start that software. Other parts may still use the internet (Section 5).</li>
+<li>If you last agreed in a version earlier than 1.2.2, the App asks you to agree again before it saves new messages. An agreement given in version 1.2.2 stays valid in version 1.2.3, unless you withdrew it.</li>
+<li>On a new installation, messages are kept for 30 days by default. You can change this or delete them yourself.</li>
 </ul>
-<p>The App ignores your own outgoing messages and messages containing attachments. It does not collect or recover photos, videos, voice notes, or other attachment content. Attachments are recognised from the notification&#x27;s attachment data, or from media labels that start with an emoji or are written in English or Arabic; a media label written in another language without an emoji may be saved as text. The App cannot capture messages that WhatsApp does not show in a notification, or whose text WhatsApp hides from the notification. The notification key and notification-posted timestamp are not stored in the database.</p>
-<p>DeletePeek relies only on information made available through Android notifications. It does not access WhatsApp&#x27;s private databases, bypass encryption, or retrieve messages that were never available in a supported notification.</p>
-<h2>3. How information is used</h2>
-<p>Information is used on your device to display captured messages and conversations, maintain a local message record, show a possible-deletion status, prevent a message you deleted from DeletePeek from being saved again from a WhatsApp notification that is still showing, and apply your retention setting.</p>
-<p>A message disappearing from notifications does not necessarily prove it was deleted. The App may label it “Possibly deleted”. This possible-deletion assessment is separate from the message-deletion records described in Section 5. To make this assessment, the App keeps the fingerprints, sender names, and times of the messages in each chat&#x27;s latest notification in memory only, while it is running; this information is not saved.</p>
-<h2>4. Local storage and network activity</h2>
-<p>Captured message and conversation information is stored in DeletePeek&#x27;s private application storage on your Android device. The current version does not send personal information, message content, sender names, or conversation data to HerbKa Labs or anyone else.</p>
-<p>The current version does not request the Android INTERNET permission and does not include an account system, advertising SDKs, analytics SDKs, crash-reporting SDKs, or network-based message processing. This describes the App&#x27;s current implementation. Platform providers such as Google and Android may process device or service information independently under their own terms and privacy policies.</p>
-<h2>5. Records that prevent deleted messages from being saved again</h2>
-<p>When you delete a message, delete a chat, use “Delete all messages and chats”, or a message expires under your retention setting, DeletePeek creates a small local record for each affected message. Its purpose is to prevent the same message from being saved again from a WhatsApp notification that is still showing. These records are not used to determine whether a message is “Possibly deleted”.</p>
-<p>Each record contains the source app&#x27;s package name, a SHA-256 hash of the chat identifier, a SHA-256 message fingerprint calculated from the sender name, message timestamp, and message text, and two timestamps: deletion time and last-match time. The original message text and sender name are not stored in this record. The chat identifier used to create the hash may itself be based on an identifier containing a phone number.</p>
-<p>These records are kept for at least 180 days after deletion or after the message last appears again in a notification, whichever is later. If the same message appears again, the last-match time is updated and retention may extend. Cleanup occurs only when the App starts or when the retention setting changes; it does not run continuously in the background.</p>
-<p>SHA-256 hashing is not encryption. In some circumstances, hashes may theoretically be guessed, especially when the original information is predictable.</p>
-<h2>6. Message retention</h2>
-<p>DeletePeek offers retention settings of 7 days, 30 days, 90 days, or “Until I delete them”. The default is “Until I delete them”.</p>
-<p>For time-limited settings, the retention period is calculated from the time the message was saved by DeletePeek, not from the message&#x27;s original timestamp. Expired messages are removed only when the App starts or when the retention setting changes. When a message expires and is removed, a record described in Section 5 is created to prevent the same message from being saved again from a notification that is still showing.</p>
-<h2>7. Deleting your information</h2>
-<p>You can delete an individual message, a chat, or all messages and chats using the controls inside DeletePeek. Deleting a message or chat creates the prevention record described in Section 5 for affected messages. “Delete all messages and chats” removes stored messages and conversations and creates a prevention record for each deleted message; those records are retained as described in Section 5.</p>
-<p>You can also clear DeletePeek&#x27;s app storage through Android settings or uninstall the App to remove its app-private data. The local SQLite database is not encrypted. Deleting records does not guarantee forensic removal of every underlying storage remnant.</p>
-<h2>8. Sharing and disclosure</h2>
-<p>DeletePeek does not send captured message content or other personal information to HerbKa Labs or third parties. The current version does not transmit captured message content to external servers. If the App&#x27;s data practices change in a future version, this Policy and any required in-app disclosures or consent steps will be updated.</p>
-<h2>9. Data security and backups</h2>
-<p>Captured information is stored in the App&#x27;s private application storage. The current version does not encrypt its local SQLite database. We recommend protecting your device with an appropriate screen lock and device-security settings.</p>
-<p>The App&#x27;s current backup configuration disables cloud backup and device-to-device transfer of captured message data.</p>
-<h2>10. Children&#x27;s privacy</h2>
-<p>DeletePeek is not specifically designed for children. The App does not provide online accounts or a server-based messaging service, and it does not send personal information to us. Users should follow the age requirements and terms applicable to their use of Android and WhatsApp.</p>
-<h2>11. Third-party services and affiliation</h2>
-<p>DeletePeek works with notifications generated by WhatsApp Messenger, a third-party service operated by Meta. DeletePeek is independent and is not affiliated with, endorsed by, or sponsored by WhatsApp or Meta. WhatsApp Business is not supported. Your use of WhatsApp remains subject to WhatsApp&#x27;s own terms and privacy policy.</p>
-<h2>12. Changes to this Policy</h2>
-<p>We may update this Policy when the App&#x27;s functionality, data practices, or applicable requirements change. The updated Policy will be made available through the public Privacy Policy link associated with DeletePeek. The effective date at the beginning of the document indicates when the latest version took effect.</p>
-<h2>13. Contact and privacy requests</h2>
-<p>For questions or privacy-related requests about DeletePeek, contact:</p>
-<p>HerbKa Labs</p>
-<p>herbkalabs.support@gmail.com</p>
-<p>Because DeletePeek does not send your stored message or conversation data to us, we cannot view or remotely delete that locally stored information. You can delete it using the controls in the App, clear the App&#x27;s storage in Android settings, or uninstall the App.</p>
+<h2>2. Notification access</h2>
+<p>DeletePeek needs Android's Notification access for its main function. The App first explains what it saves and asks for your agreement. You then turn the access on yourself in Android settings.</p>
+<p>This access lets Android pass notifications from all apps to DeletePeek. These notifications can include private content, such as messages or codes from other apps. DeletePeek checks which app each notification came from and continues only with WhatsApp Messenger (<code dir="ltr">com.whatsapp</code>). It discards the others without reading their content or saving anything from them. WhatsApp Business is not supported.</p>
+<p>DeletePeek saves a message only if all of these are true:</p>
+<ul>
+<li>you have agreed in the App, and your agreement is still in effect;</li>
+<li>it is an incoming text message shown in a readable WhatsApp notification;</li>
+<li>the time WhatsApp gives the message is the same as, or later than, the time of your latest agreement.</li>
+</ul>
+<p>The App is designed not to save your own replies, or photos, videos, voice notes, stickers or files. It recognises media from the notification's attachment information and from common English and Arabic labels or emoji, so a media label in another language may be saved as text.</p>
+<p><strong>Agreeing again after an update.</strong> The agreement screen was updated in version 1.2.2 to show more clearly that the access covers notifications from all apps. If you agreed in version 1.2.2 and have not withdrawn your agreement, it stays valid in version 1.2.3 and you do not need to agree again. If you last agreed in a version earlier than 1.2.2, that agreement is no longer enough: after the update, DeletePeek does not save new messages until you open it and agree again, even if Notification access is still on. The App tells you this on its chats screen. It does not send you a notification about it. Messages already saved stay on your phone, and your &quot;Keep messages for&quot; setting still applies to them. Messages from before your new agreement that were not already saved are not saved later.</p>
+<p>DeletePeek does not open WhatsApp's own files or databases. It cannot recover messages that never appeared in a readable notification.</p>
+<p>If the text of a disappearing message appears in a notification, DeletePeek may save it. It does not disappear from DeletePeek when it disappears from WhatsApp.</p>
+<p>Without your agreement, nothing from your notifications is saved. If Notification access is on at that time, details of a WhatsApp notification may be held briefly in the App's memory and are then discarded.</p>
+<p>After you withdraw your agreement, sender names, message times and message fingerprints (Section 3) from the last comparison of a chat's notifications may stay in the App's temporary memory until that notification is removed or the App stops running. They do not include the message text, and this temporary copy is not written to the phone's storage.</p>
+<h2>3. Information stored on your phone</h2>
+<table role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Information</th><th role="columnheader" scope="col">Why</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="Information">Message text</td><td role="cell" data-label="Why">To show you the message later</td></tr>
+<tr role="row"><td role="cell" data-label="Information">Sender name and chat or group name, as WhatsApp shows them. This can be a phone number if the contact is not saved</td><td role="cell" data-label="Why">To show who wrote it and group messages by chat</td></tr>
+<tr role="row"><td role="cell" data-label="Information">Whether the chat is a group</td><td role="cell" data-label="Why">To display the chat correctly</td></tr>
+<tr role="row"><td role="cell" data-label="Information">Times: of the message, when it was saved, when it was last seen in a notification, when the chat was first seen, and of its latest message</td><td role="cell" data-label="Why">To sort messages and apply the retention period</td></tr>
+<tr role="row"><td role="cell" data-label="Information">A &quot;Possibly deleted&quot; mark, its reason and its time</td><td role="cell" data-label="Why">To show messages that may have been deleted</td></tr>
+<tr role="row"><td role="cell" data-label="Information">SHA-256 fingerprints of the chat identifier and of each message</td><td role="cell" data-label="Why">To avoid saving the same chat or message twice</td></tr>
+<tr role="row"><td role="cell" data-label="Information">Deleted-message record, one for each message removed by you or by the retention period: the fingerprints of the message and of its chat, the app it came from (WhatsApp), the time of deletion, and the last time the message was seen again in a notification. It contains no message text or names</td><td role="cell" data-label="Why">So that a deleted message is not saved again from a notification that is still showing. Kept for at least 180 days after the deletion or the last time it was seen again, whichever is later. It is then removed at the next clean-up: when you open the App after it was closed, or when you change the retention setting (Section 7)</td></tr>
+<tr role="row"><td role="cell" data-label="Information">Your settings and the version and time of your agreement</td><td role="cell" data-label="Why">To apply your choices</td></tr>
+<tr role="row"><td role="cell" data-label="Information">If you withdraw your agreement: a small record with the time</td><td role="cell" data-label="Why">To keep saving stopped</td></tr>
+</tbody>
+</table>
+<p>&quot;Possibly deleted&quot; is an estimate, not proof. To make it, the App compares a chat's latest notification with the previous one, in memory only. Not every deleted message can be detected.</p>
+<p>These messages were written by other people and may be private. Please use DeletePeek only on your own phone and respect their privacy.</p>
+<h2>4. Where information is stored and how it is protected</h2>
+<p>Information is stored in DeletePeek's private storage on your phone, which Android keeps separate from other apps.</p>
+<ul>
+<li>The App does not add its own encryption to the saved messages.</li>
+<li>The App has no lock of its own. Anyone who can unlock your phone and open DeletePeek can read them.</li>
+<li>The App is set to exclude its data from Android cloud backup and device-to-device transfer.</li>
+</ul>
+<h2>5. Internet access, ads and purchases</h2>
+<p>DeletePeek has Android's INTERNET permission. Version 1.2.3 includes Google software for ads (the Google Mobile Ads library) and for Google Play purchases (the Google Play Billing library). The permission comes with this software, which could connect to the internet if it were started.</p>
+<p>In version 1.2.3:</p>
+<ul>
+<li>the App shows no ads and offers no purchases;</li>
+<li>the code we wrote does not start this Google software;</li>
+<li>the App does not request Android's advertising ID permission, and the code we wrote does not read the advertising ID;</li>
+<li>the code we wrote for the App does not itself open an internet connection.</li>
+</ul>
+<p><strong>What this covers.</strong> These statements come from our review of the App's code and settings, not from a measurement of all network traffic. We do not claim that no connection ever takes place while you use the App. Connections may come from parts we did not write:</p>
+<ul>
+<li><strong>Libraries included in the App,</strong> such as the emoji library described below. The Google software for ads and purchases is also included, with its own components for sending data to Google, which could be used if that software were started.</li>
+<li><strong>Google Play, Google Play services and Android on your phone.</strong> They are separate from the App and may use the internet under their own terms, including for the emoji font and Google Play protection described below.</li>
+</ul>
+<p><strong>Emoji font.</strong> The App includes an Android library for displaying emoji (EmojiCompat). When you open the App, even before you agree, this library may request an emoji font from a font service on your phone. Google's documentation says that on phones with Google Play services, this request is sent to Google Play services when an app starts, and is logged by Google Play services. The request is a fixed text that does not include your messages, sender names or chat names, but the service may be able to tell that it came from DeletePeek. The service may download the font from the internet. Its provider's own policies apply.</p>
+<p>The App has no user accounts, and we have not added a separate analytics or crash-reporting service to it. The privacy policy link opens in your browser, which connects to that website under the browser's and the website's own terms.</p>
+<p><strong>Google Play protection.</strong> For copies of the App delivered by Google Play, Google Play can add its own automatic protection, including an installer check: a check, when the App is opened, of whether it was installed from Google Play. We can turn this protection on or off for the App, but Google provides the check and it is not part of the code we wrote. Google's documentation says the check may sometimes need an internet connection. We have not confirmed what information, if any, the check sends to Google.</p>
+<p>Google Play and Android may also process information about your device or the installation under Google's own policies. We do not control how Google does this.</p>
+<p><strong>Reports from Google Play.</strong> Google Play may show us statistics about the App, such as the number of installs by country, device model or Android version, and crash reports. Google's documentation says the crash reports come from devices whose users have opted in to share usage and diagnostics data. Google collects this information under its own policies. It does not come from a reporting service we added to the App, and we do not add your saved messages, sender names or chat names to it.</p>
+<h2>6. Sharing</h2>
+<p><strong>Your saved messages.</strong> DeletePeek does not send the text of saved messages, sender names or chat names to Google, HerbKa Labs or anyone else. It does not pass them to the Google libraries for ads and purchases, and does not use them for ads. The App has no button to share or export them.</p>
+<p><strong>Connections by other parts.</strong> As Section 5 explains, other libraries in the App and Google services may use the internet. If they do, it does not mean that the content of the messages saved in DeletePeek is sent to them: the code we wrote does not give them this content to send. The emoji library handles text on your phone only so that it can be displayed; its font request does not include your messages, sender names or chat names.</p>
+<p><strong>Technical data.</strong> Such connections may involve other data that is not your saved messages, such as your IP address, information about your phone or the App, or the emoji font request. The provider handles this data under its own policies. We do not have a complete list of it.</p>
+<p>Like those in Section 5, these statements come from our review of the App's code and settings.</p>
+<p>If you email us, we receive your email address and what you write, and use it to reply. We keep support emails for up to 12 months after our last reply, then delete them. You can ask us to delete them sooner. Please do not send us saved messages or other people's information.</p>
+<h2>7. How long information is kept</h2>
+<p>On a new installation, the &quot;Keep messages for&quot; setting starts at <strong>30 days</strong>. You can choose 7, 30 or 90 days, or &quot;Until I delete them&quot;. If you updated from an earlier version, your saved setting stays as it was; if there was none, messages are kept until you delete them.</p>
+<p>The period is counted from when DeletePeek saved the message. Expired messages are not removed in the background. They are removed the next time you open the App after it was closed, and when you change this setting. Returning to the App while it is still open in the background may not remove them. So a message can stay longer than the period you chose.</p>
+<p>After a message is removed, by you or by the retention period, the App keeps its fingerprint, its chat's fingerprint, and the times of deletion and last match, so the same message is not saved again from a notification that is still showing. This record contains no message text, names or phone numbers in readable form. Fingerprints are not encryption: someone with access to this record could test a guess, such as a phone number, against it. The record is kept for at least 180 days after the deletion or the last match, whichever is later. It is removed at the first clean-up after that: when you open the App after it was closed, or when you change the retention setting. This clean-up does not run in the background, so the record can stay longer if you do not open the App.</p>
+<h2>8. Your choices and how to delete information</h2>
+<ul>
+<li><strong>Delete one message:</strong> open the chat, press and hold the message, then &quot;Delete message&quot;.</li>
+<li><strong>Delete a chat:</strong> open the chat, then its menu, then &quot;Delete chat&quot;.</li>
+<li><strong>Delete everything saved:</strong> Settings, then &quot;Delete all messages and chats&quot;. The fingerprints in Section 7 and your settings remain. Deleting does not stop saving: new messages are still saved while your agreement and Notification access are on.</li>
+<li>After any of these three deletions, sender names, message times and message fingerprints from the last comparison of a chat's notifications may stay in the App's temporary memory until that notification is removed or the App stops running. They do not include the message text, and this temporary copy is not written to the phone's storage.</li>
+<li><strong>Withdraw your agreement:</strong> Settings, then &quot;Withdraw consent&quot;. DeletePeek stops saving new messages. To save messages again, you must review and agree again in the App. Withdrawing does not turn off Notification access: Android keeps passing notifications to DeletePeek, which saves nothing from them, until you turn the access off in Android settings.</li>
+<li><strong>Turn off Notification access:</strong> in Android settings. Android stops passing notifications to DeletePeek. This does not withdraw your agreement: if you turn the access on again, saving resumes, and can include messages still showing in WhatsApp notifications.</li>
+<li>After either of these, messages already saved stay until you delete them or they expire.</li>
+<li><strong>Remove all App data, including fingerprints and settings:</strong> clear DeletePeek's storage in Android settings, or uninstall the App.</li>
+</ul>
+<p>Deleting in DeletePeek does not delete anything from WhatsApp. DeletePeek does not send us a copy of your saved messages, so we cannot view, restore or delete them on your phone for you.</p>
+<p>If your withdrawal cannot be saved, for example because storage is full, the App tells you and tries to turn off its own notification reader. If that also fails, it asks you to turn off Notification access yourself.</p>
+<h2>9. Age</h2>
+<p>DeletePeek is intended for people aged 18 and over. The App does not ask for your age or check it.</p>
+<p>Please follow the age requirements that apply to you for using Android, Google Play and WhatsApp, and the laws where you live.</p>
+<h2>10. Changes to this policy</h2>
+<p>We will update this policy before a version that shows ads, offers purchases or changes how information is handled. Where a new disclosure or agreement is needed, the App will ask for it.</p>
+<h2>11. Contact</h2>
+<p>HerbKa Labs: <a href="mailto:herbkalabs.support@gmail.com" dir="ltr">herbkalabs.support@gmail.com</a></p>
+<p>DeletePeek is an independent app. It is not affiliated with, endorsed by or connected to WhatsApp or Meta.</p>
 </section>
 <section class="policy-section ar" lang="ar" dir="rtl">
 <h2>النسخة العربية</h2>
-<h2>1. مقدمة</h2>
-<p>تحترم HerbKa Labs خصوصيتك. توضح هذه السياسة كيفية وصول تطبيق DeletePeek إلى المعلومات ومعالجتها وتخزينها. يساعد التطبيق المستخدمين على الاحتفاظ بسجل محلي للرسائل النصية المدعومة التي تظهر في إشعارات WhatsApp Messenger. ولا يضمن التطبيق استعادة الرسائل المحذوفة.</p>
-<h2>2. الوصول إلى الإشعارات والمعلومات التي يتعامل معها التطبيق</h2>
-<p>يحتاج DeletePeek إلى صلاحية الوصول إلى الإشعارات في Android لتقديم وظيفته الأساسية. قبل توجيهك إلى إعدادات Android، يوضح التطبيق سبب الحاجة إلى هذه الصلاحية. ويجب عليك تفعيلها بنفسك من إعدادات Android، ويمكنك إلغاؤها في أي وقت. يؤدي إلغاء الصلاحية إلى إيقاف التقاط الإشعارات الجديدة، بينما تظل المعلومات المحفوظة بالفعل على جهازك حتى تحذفها أو تنتهي مدة الاحتفاظ المحددة لها.</p>
-<p>يستقبل مستمع الإشعارات أحداث الإشعارات التي يرسلها Android. ويتحقق من اسم حزمة التطبيق المصدر، ولا يعالج إلا إشعارات WhatsApp Messenger (`com.whatsapp`). أما أحداث إشعارات التطبيقات الأخرى فيتم تجاهلها دون معالجة محتوى إشعاراتها. تطبيق WhatsApp Business غير مدعوم.</p>
-<p>بالنسبة إلى إشعارات WhatsApp Messenger المدعومة، قد يحفظ التطبيق:</p>
+<p class="doc-title">DeletePeek – سياسة الخصوصية</p>
+<div class="doc-meta">
+<div><strong>التطبيق:</strong> DeletePeek ‏(<code dir="ltr">com.herbkalabs.deletepeek</code>)، الإصدار 1.2.3</div>
+<div><strong>المطوّر:</strong> HerbKa Labs</div>
+<div><strong>التواصل بشأن الخصوصية:</strong> <a href="mailto:herbkalabs.support@gmail.com" dir="ltr">herbkalabs.support@gmail.com</a></div>
+<div><strong>تاريخ السريان:</strong> 23 ديسمبر 2026</div>
+</div>
+<h2>1. ملخص</h2>
 <ul>
-<li>نص الرسالة.</li>
-<li>اسم المرسل واسم المحادثة أو المجموعة كما يعرضهما WhatsApp. إذا لم يكن الرقم محفوظًا ضمن جهات الاتصال على جهازك، فقد يعرض WhatsApp رقم الهاتف بدلًا من الاسم، وبالتالي قد يُحفظ هذا الرقم ويظهر داخل التطبيق.</li>
-<li>ما إذا كانت المحادثة جماعية.</li>
-<li>توقيت الرسالة.</li>
-<li>وقت حفظ الرسالة بواسطة DeletePeek.</li>
-<li>آخر وقت ظهرت فيه الرسالة ضمن إشعار.</li>
-<li>حالة احتمالية حذف الرسالة والسبب المرتبط بها.</li>
-<li>بصمة SHA-256 لمعرّف المحادثة، وبصمة SHA-256 للرسالة محسوبة من اسم المرسل وتوقيت الرسالة ونصها، لتجنّب حفظ المحادثة أو الرسالة مرتين.</li>
-<li>وقت أول ظهور للمحادثة ووقت آخر رسالة فيها.</li>
-<li>السجلات التقنية الموضحة في القسم الخامس.</li>
+<li>يحفظ DeletePeek على هاتفك نص إشعارات رسائل WhatsApp Messenger الجديدة، مع اسم المرسل واسم المحادثة والأوقات، بعد موافقتك فقط.</li>
+<li>الصلاحية التي يحتاجها في Android تشمل إشعارات كل التطبيقات. ولا يستخدم DeletePeek إلا إشعارات WhatsApp Messenger.</li>
+<li>تُخزَّن الرسائل المحفوظة على هاتفك. ولا توجد في التطبيق ميزة ترسلها إلينا أو إلى أي جهة أخرى.</li>
+<li>لدى التطبيق صلاحية الإنترنت في Android لأنه يتضمن برمجيات من Google للإعلانات والمشتريات. والإعلانات والمشتريات متوقفة في الإصدار 1.2.3، ولا يشغّل الكود الذي كتبناه هذه البرمجيات. وقد تستخدم أجزاء أخرى الإنترنت (القسم 5).</li>
+<li>إذا كانت آخر موافقة لك في إصدار أقدم من 1.2.2، يطلب التطبيق موافقتك مرة أخرى قبل أن يحفظ رسائل جديدة. أما الموافقة التي أعطيتها في الإصدار 1.2.2 فتظل سارية في الإصدار 1.2.3، ما لم تسحبها.</li>
+<li>عند تثبيت جديد، تُحفظ الرسائل 30 يومًا افتراضيًا. ويمكنك تغيير المدة أو حذف الرسائل بنفسك.</li>
 </ul>
-<p>يتجاهل التطبيق رسائلك الصادرة والرسائل التي تحتوي على مرفقات. ولا يجمع محتوى الصور أو الفيديوهات أو الرسائل الصوتية أو غيرها من المرفقات ولا يستعيدها. يتعرّف التطبيق على المرفقات من بيانات المرفق في الإشعار، أو من عناوين الوسائط التي تبدأ برمز تعبيري أو المكتوبة بالعربية أو الإنجليزية؛ وقد يُحفظ عنوان وسائط مكتوب بلغة أخرى دون رمز تعبيري كنص. ولا يستطيع التطبيق التقاط الرسائل التي لا يعرضها WhatsApp في إشعار، أو التي يُخفي WhatsApp نصها من الإشعار. كما لا يتم حفظ مفتاح الإشعار أو توقيت نشر الإشعار في قاعدة البيانات.</p>
-<p>يعتمد DeletePeek فقط على المعلومات التي يتيحها Android من خلال الإشعارات. ولا يصل إلى قواعد بيانات WhatsApp الخاصة، ولا يتجاوز التشفير، ولا يسترجع الرسائل التي لم تظهر في إشعار مدعوم.</p>
-<h2>3. كيفية استخدام المعلومات</h2>
-<p>تُستخدم المعلومات على جهازك لعرض الرسائل والمحادثات الملتقطة، والاحتفاظ بسجل محلي للرسائل، وعرض حالة احتمالية الحذف، ومنع حفظ رسالة حذفتها من DeletePeek مرة أخرى من إشعار WhatsApp ما زال ظاهرًا، وتطبيق إعداد الاحتفاظ الذي اخترته.</p>
-<p>اختفاء رسالة من الإشعارات لا يثبت بالضرورة أنها حُذفت. لذلك قد يعرض التطبيق وصف «ربما حُذفت». ويختلف هذا التقدير عن سجلات حذف الرسائل الموضحة في القسم الخامس. ولإجراء هذا التقدير، يحتفظ التطبيق في الذاكرة فقط، أثناء تشغيله، ببصمات الرسائل وأسماء المرسلين وتوقيتاتها في آخر إشعار لكل محادثة؛ ولا تُحفظ هذه المعلومات.</p>
-<h2>4. التخزين المحلي والاتصال بالشبكة</h2>
-<p>يتم تخزين معلومات الرسائل والمحادثات الملتقطة داخل مساحة التخزين الخاصة بتطبيق DeletePeek على جهاز Android. ولا يرسل الإصدار الحالي المعلومات الشخصية أو محتوى الرسائل أو أسماء المرسلين أو بيانات المحادثات إلى HerbKa Labs أو إلى أي جهة أخرى.</p>
-<p>لا يطلب الإصدار الحالي صلاحية INTERNET في Android، ولا يتضمن نظام حسابات أو أدوات إعلانية أو أدوات تحليل أو أدوات للإبلاغ عن الأعطال أو معالجة للرسائل عبر الشبكة. يصف ذلك طريقة عمل التطبيق الحالية. وقد يعالج مزودو المنصة، مثل Google وAndroid، معلومات الجهاز أو الخدمة بشكل مستقل وفقًا لشروطهم وسياسات الخصوصية الخاصة بهم.</p>
-<h2>5. سجلات منع إعادة حفظ الرسائل المحذوفة</h2>
-<p>عندما تحذف رسالة أو محادثة، أو تستخدم خيار «حذف كل الرسائل والمحادثات»، أو تنتهي مدة الاحتفاظ برسالة، ينشئ DeletePeek سجلًا محليًا صغيرًا لكل رسالة متأثرة. والغرض منه منع حفظ الرسالة نفسها مرة أخرى من إشعار WhatsApp ما زال ظاهرًا. هذه السجلات ليست الآلية التي يحدد التطبيق من خلالها ما إذا كانت الرسالة «ربما حُذفت».</p>
-<p>يحتوي كل سجل على اسم حزمة التطبيق المصدر، وبصمة SHA-256 لمعرّف المحادثة، وبصمة SHA-256 للرسالة يتم حسابها من اسم المرسل وتوقيت الرسالة ونصها، بالإضافة إلى توقيتين: وقت الحذف ووقت آخر تطابق. لا يُحفظ نص الرسالة الأصلي أو اسم المرسل داخل هذا السجل. وقد يكون معرّف المحادثة المستخدم لإنشاء البصمة مبنيًا على معرّف يتضمن رقم هاتف.</p>
-<p>يتم الاحتفاظ بهذه السجلات لمدة لا تقل عن 180 يومًا بعد الحذف أو بعد آخر ظهور للرسالة مرة أخرى في إشعار، أيهما أحدث. وإذا ظهرت الرسالة نفسها مرة أخرى، يتم تحديث وقت آخر تطابق وقد تمتد مدة الاحتفاظ. ولا تتم عملية التنظيف إلا عند بدء تشغيل التطبيق أو عند تغيير إعداد الاحتفاظ؛ ولا تعمل باستمرار في الخلفية.</p>
-<p>استخدام SHA-256 ليس تشفيرًا. وقد يكون من الممكن نظريًا تخمين بعض البصمات في ظروف معينة، خصوصًا عندما تكون المعلومات الأصلية متوقعة.</p>
-<h2>6. مدة الاحتفاظ بالرسائل</h2>
-<p>يوفر DeletePeek إعدادات الاحتفاظ بالرسائل الملتقطة التالية: 7 أيام، أو 30 يومًا، أو 90 يومًا، أو «حتى أحذفها بنفسي». والإعداد الافتراضي هو «حتى أحذفها بنفسي».</p>
-<p>في الإعدادات المحددة بمدة، تُحسب فترة الاحتفاظ من وقت حفظ الرسالة بواسطة DeletePeek، وليس من توقيت إرسال الرسالة الأصلي. ولا تتم إزالة الرسائل التي انتهت مدتها إلا عند بدء تشغيل التطبيق أو عند تغيير إعداد الاحتفاظ. وعند انتهاء مدة رسالة وإزالتها، ينشئ التطبيق سجلًا موضحًا في القسم الخامس لمنع حفظ الرسالة نفسها مرة أخرى من إشعار ما زال ظاهرًا.</p>
-<h2>7. حذف معلوماتك</h2>
-<p>يمكنك حذف رسالة واحدة أو محادثة أو كل الرسائل والمحادثات باستخدام أدوات الحذف داخل DeletePeek. عند حذف رسالة أو محادثة، ينشئ التطبيق سجل منع إعادة الحفظ الموضح في القسم الخامس للرسائل المتأثرة. ويؤدي خيار «حذف كل الرسائل والمحادثات» إلى إزالة الرسائل والمحادثات المخزنة وإنشاء سجل منع إعادة الحفظ لكل رسالة محذوفة؛ ويتم الاحتفاظ بهذه السجلات وفقًا لما هو موضح في القسم الخامس.</p>
-<p>يمكنك أيضًا مسح مساحة تخزين DeletePeek من إعدادات Android أو إلغاء تثبيت التطبيق لإزالة بياناته المحلية الخاصة. قاعدة بيانات SQLite المحلية غير مشفرة، ولا يضمن حذف السجلات إزالة جميع آثارها من وسائط التخزين بشكل جنائي.</p>
-<h2>8. مشاركة المعلومات والإفصاح عنها</h2>
-<p>لا يرسل DeletePeek محتوى الرسائل الملتقطة أو غيره من المعلومات الشخصية إلى HerbKa Labs أو إلى أطراف خارجية. ولا ينقل الإصدار الحالي محتوى الرسائل الملتقطة إلى خوادم خارجية. إذا تغيرت ممارسات التطبيق المتعلقة بالبيانات في إصدار مستقبلي، فسيتم تحديث هذه السياسة وأي إفصاحات أو خطوات موافقة مطلوبة داخل التطبيق.</p>
-<h2>9. أمن البيانات والنسخ الاحتياطي</h2>
-<p>يتم تخزين المعلومات الملتقطة داخل مساحة التخزين الخاصة بالتطبيق. ولا يقوم الإصدار الحالي بتشفير قاعدة بيانات SQLite المحلية. نوصي بحماية جهازك باستخدام قفل شاشة مناسب وإعدادات الأمان المتاحة.</p>
-<p>تعطّل إعدادات النسخ الاحتياطي الحالية للتطبيق النسخ الاحتياطي السحابي ونقل بيانات الرسائل الملتقطة بين الأجهزة.</p>
-<h2>10. خصوصية الأطفال</h2>
-<p>لم يتم تصميم DeletePeek خصيصًا للأطفال. ولا يوفر التطبيق حسابات عبر الإنترنت أو خدمة مراسلة تعتمد على الخوادم، كما أنه لا يرسل المعلومات الشخصية إلينا. ينبغي للمستخدمين الالتزام بمتطلبات العمر وشروط الاستخدام المطبقة على استخدام Android وWhatsApp.</p>
-<h2>11. الخدمات الخارجية والعلاقة مع WhatsApp</h2>
-<p>يعمل DeletePeek مع الإشعارات التي يصدرها WhatsApp Messenger، وهي خدمة خارجية تديرها شركة Meta. DeletePeek تطبيق مستقل، ولا تربطه علاقة شراكة أو اعتماد أو رعاية مع WhatsApp أو Meta. تطبيق WhatsApp Business غير مدعوم. ويخضع استخدامك لـ WhatsApp لشروط الاستخدام وسياسة الخصوصية الخاصة به.</p>
-<h2>12. التعديلات على هذه السياسة</h2>
-<p>قد نقوم بتحديث سياسة الخصوصية هذه عند تغيير وظائف التطبيق أو ممارسات التعامل مع البيانات أو المتطلبات المعمول بها. سيتم توفير النسخة المحدثة من خلال رابط سياسة الخصوصية العام المرتبط بتطبيق DeletePeek. ويشير تاريخ السريان في بداية المستند إلى تاريخ بدء العمل بآخر نسخة.</p>
-<h2>13. التواصل وطلبات الخصوصية</h2>
-<p>للاستفسارات أو الطلبات المتعلقة بالخصوصية بشأن DeletePeek، يمكنك التواصل معنا عبر:</p>
-<p>HerbKa Labs</p>
-<p>herbkalabs.support@gmail.com</p>
-<p>نظرًا لأن DeletePeek لا يرسل بيانات الرسائل أو المحادثات المخزنة إلينا، فلا يمكننا الاطلاع على هذه البيانات المحلية أو حذفها عن بُعد. يمكنك حذفها باستخدام أدوات الحذف داخل التطبيق، أو مسح مساحة تخزين التطبيق من إعدادات Android، أو إلغاء تثبيت التطبيق.</p>
+<h2>2. الوصول إلى الإشعارات</h2>
+<p>يحتاج DeletePeek إلى صلاحية «الوصول إلى الإشعارات» في Android لأداء وظيفته الأساسية. يشرح التطبيق أولًا ما يحفظه ويطلب موافقتك، ثم تفعّل الصلاحية بنفسك من إعدادات Android.</p>
+<p>تسمح هذه الصلاحية لنظام Android بتمرير إشعارات كل التطبيقات إلى DeletePeek. وقد تتضمن هذه الإشعارات محتوى خاصًا، مثل رسائل أو رموز من تطبيقات أخرى. يتحقق DeletePeek من التطبيق الذي جاء منه كل إشعار، ولا يتابع إلا مع WhatsApp Messenger ‏(<code dir="ltr">com.whatsapp</code>). ويتجاهل الإشعارات الأخرى دون قراءة محتواها أو حفظ أي شيء منها. ولا يدعم التطبيق WhatsApp Business.</p>
+<p>لا يحفظ DeletePeek رسالة إلا إذا تحققت كل الشروط التالية:</p>
+<ul>
+<li>أن تكون قد وافقت داخل التطبيق، وأن تكون موافقتك ما زالت سارية؛</li>
+<li>أن تكون رسالة نصية واردة ظهرت في إشعار WhatsApp قابل للقراءة؛</li>
+<li>أن يكون الوقت الذي يحدده WhatsApp للرسالة هو وقت آخر موافقة لك أو بعده.</li>
+</ul>
+<p>صُمم التطبيق بحيث لا يحفظ ردودك أنت، ولا الصور أو الفيديوهات أو الرسائل الصوتية أو الملصقات أو الملفات. ويتعرّف على الوسائط من معلومات المرفقات في الإشعار، ومن التسميات الشائعة بالإنجليزية والعربية أو الرموز التعبيرية، ولذلك قد تُحفظ تسمية وسائط بلغة أخرى كأنها نص.</p>
+<p><strong>الموافقة مرة أخرى بعد التحديث.</strong> حُدّثت شاشة الموافقة في الإصدار 1.2.2 لتوضح بشكل أظهر أن الصلاحية تشمل إشعارات كل التطبيقات. إذا وافقت في الإصدار 1.2.2 ولم تسحب موافقتك، فإنها تظل سارية في الإصدار 1.2.3، ولا تحتاج إلى الموافقة مرة أخرى. أما إذا كانت آخر موافقة لك في إصدار أقدم من 1.2.2، فلم تعد كافية: بعد التحديث، لا يحفظ DeletePeek رسائل جديدة إلى أن تفتحه وتوافق مرة أخرى، حتى لو كان الوصول إلى الإشعارات ما زال مفعّلًا. ويخبرك التطبيق بذلك في شاشة المحادثات، ولا يرسل إليك إشعارًا بشأنه. تبقى الرسائل المحفوظة من قبل على هاتفك، ويظل إعداد «الاحتفاظ بالرسائل لمدة» ساريًا عليها. أما الرسائل التي تسبق موافقتك الجديدة ولم تكن محفوظة، فلا تُحفظ لاحقًا.</p>
+<p>لا يفتح DeletePeek ملفات WhatsApp أو قواعد بياناته. ولا يستطيع استعادة رسائل لم تظهر في إشعار قابل للقراءة.</p>
+<p>إذا ظهر نص رسالة ذاتية الاختفاء في إشعار، فقد يحفظها DeletePeek. ولا تختفي من DeletePeek عند اختفائها من WhatsApp.</p>
+<p>دون موافقتك لا يُحفظ أي شيء من إشعاراتك. وإذا كانت صلاحية الوصول إلى الإشعارات مفعّلة في ذلك الوقت، فقد تبقى تفاصيل إشعار WhatsApp لفترة وجيزة في ذاكرة التطبيق المؤقتة، ثم يتخلص منها.</p>
+<p>بعد سحب موافقتك، قد تبقى أسماء المرسلين وأوقات الرسائل وبصمات الرسائل (القسم 3) من آخر مقارنة لإشعارات المحادثة في ذاكرة التطبيق المؤقتة، إلى أن يُزال ذلك الإشعار أو يتوقف التطبيق عن العمل. ولا تتضمن نص الرسالة، ولا تُكتب هذه النسخة المؤقتة في مساحة تخزين الهاتف.</p>
+<h2>3. المعلومات المخزَّنة على هاتفك</h2>
+<table role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">المعلومات</th><th role="columnheader" scope="col">السبب</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="المعلومات">نص الرسالة</td><td role="cell" data-label="السبب">لعرض الرسالة عليك لاحقًا</td></tr>
+<tr role="row"><td role="cell" data-label="المعلومات">اسم المرسل واسم المحادثة أو المجموعة كما يعرضهما WhatsApp. وقد يكون رقم هاتف إذا لم تكن جهة الاتصال محفوظة</td><td role="cell" data-label="السبب">لبيان كاتب الرسالة وتجميع الرسائل حسب المحادثة</td></tr>
+<tr role="row"><td role="cell" data-label="المعلومات">هل المحادثة مجموعة أم لا</td><td role="cell" data-label="السبب">لعرض المحادثة بشكل صحيح</td></tr>
+<tr role="row"><td role="cell" data-label="المعلومات">الأوقات: وقت الرسالة، ووقت حفظها، وآخر وقت ظهرت فيه في إشعار، وأول وقت ظهرت فيه المحادثة، ووقت أحدث رسالة فيها</td><td role="cell" data-label="السبب">لترتيب الرسائل وتطبيق مدة الاحتفاظ</td></tr>
+<tr role="row"><td role="cell" data-label="المعلومات">علامة «ربما حُذفت» وسببها ووقتها</td><td role="cell" data-label="السبب">لعرض الرسائل التي ربما حُذفت</td></tr>
+<tr role="row"><td role="cell" data-label="المعلومات">بصمات SHA-256 لمعرّف المحادثة ولكل رسالة</td><td role="cell" data-label="السبب">لتجنب حفظ المحادثة أو الرسالة نفسها مرتين</td></tr>
+<tr role="row"><td role="cell" data-label="المعلومات">سجل الرسائل المحذوفة، وفيه سجل لكل رسالة حُذفت بواسطتك أو بسبب انتهاء مدة الاحتفاظ: بصمة الرسالة وبصمة محادثتها، والتطبيق الذي جاءت منه (WhatsApp)، ووقت الحذف، وآخر وقت ظهرت فيه الرسالة مرة أخرى في إشعار. ولا يحتوي على نص الرسالة أو الأسماء</td><td role="cell" data-label="السبب">حتى لا تُحفظ الرسالة المحذوفة مرة أخرى من إشعار ما زال ظاهرًا. ويُحتفظ به 180 يومًا على الأقل بعد الحذف أو بعد آخر مرة ظهرت فيها الرسالة، أيهما أحدث. ثم يُحذف في عملية التنظيف التالية: عند فتح التطبيق بعد إغلاقه، أو عند تغيير إعداد مدة الاحتفاظ (القسم 7)</td></tr>
+<tr role="row"><td role="cell" data-label="المعلومات">إعداداتك، وإصدار موافقتك ووقتها</td><td role="cell" data-label="السبب">لتطبيق اختياراتك</td></tr>
+<tr role="row"><td role="cell" data-label="المعلومات">إذا سحبت موافقتك: سجل صغير يتضمن الوقت</td><td role="cell" data-label="السبب">لإبقاء الحفظ متوقفًا</td></tr>
+</tbody>
+</table>
+<p>علامة «ربما حُذفت» تقدير وليست دليلًا. ولتحديدها يقارن التطبيق آخر إشعار للمحادثة بالإشعار السابق، في الذاكرة المؤقتة فقط. ولا يمكن اكتشاف كل رسالة محذوفة.</p>
+<p>كتب هذه الرسائل أشخاص آخرون وقد تكون خاصة. من فضلك استخدم DeletePeek على هاتفك أنت فقط، واحترم خصوصيتهم.</p>
+<h2>4. مكان تخزين المعلومات وحمايتها</h2>
+<p>تُخزَّن المعلومات في مساحة التخزين الخاصة بتطبيق DeletePeek على هاتفك، والتي يفصلها Android عن التطبيقات الأخرى.</p>
+<ul>
+<li>لا يضيف التطبيق تشفيرًا خاصًا به للرسائل المحفوظة.</li>
+<li>لا يوجد في التطبيق قفل خاص به. ويمكن لأي شخص يستطيع فتح هاتفك وفتح DeletePeek أن يقرأها.</li>
+<li>التطبيق مضبوط على استثناء بياناته من النسخ الاحتياطي السحابي في Android ومن النقل من جهاز إلى جهاز.</li>
+</ul>
+<h2>5. الوصول إلى الإنترنت والإعلانات والمشتريات</h2>
+<p>لدى DeletePeek صلاحية INTERNET في Android. يتضمن الإصدار 1.2.3 برمجيات من Google للإعلانات (مكتبة Google Mobile Ads) ولمشتريات Google Play (مكتبة Google Play Billing). وتأتي الصلاحية مع هذه البرمجيات، التي يمكن أن تتصل بالإنترنت إذا شُغِّلت.</p>
+<p>في الإصدار 1.2.3:</p>
+<ul>
+<li>لا يعرض التطبيق إعلانات ولا يتيح أي مشتريات؛</li>
+<li>لا يشغّل الكود الذي كتبناه برمجيات Google هذه؛</li>
+<li>لا يطلب التطبيق صلاحية معرّف الإعلانات في Android، ولا يقرأ الكود الذي كتبناه معرّف الإعلانات؛</li>
+<li>لا يفتح الكود الذي كتبناه للتطبيق بنفسه اتصالًا بالإنترنت.</li>
+</ul>
+<p><strong>ما الذي يشمله ذلك.</strong> تستند هذه العبارات إلى مراجعتنا لكود التطبيق وإعداداته، وليس إلى قياس لكل حركة الشبكة. ولا ندّعي أنه لا يحدث أي اتصال أثناء استخدامك للتطبيق. فقد تأتي الاتصالات من أجزاء لم نكتبها:</p>
+<ul>
+<li><strong>المكتبات المضمّنة في التطبيق،</strong> مثل مكتبة الرموز التعبيرية الموضحة أدناه. وبرمجيات Google للإعلانات والمشتريات مضمّنة أيضًا، ولها مكونات خاصة بها لإرسال بيانات إلى Google، ويمكن أن تُستخدم إذا شُغِّلت هذه البرمجيات.</li>
+<li><strong>Google Play وGoogle Play services وAndroid على هاتفك.</strong> وهي منفصلة عن التطبيق وقد تستخدم الإنترنت وفق شروطها الخاصة، ومن ذلك ما يخص خط الرموز التعبيرية وحماية Google Play الموضحين أدناه.</li>
+</ul>
+<p><strong>خط الرموز التعبيرية.</strong> يتضمن التطبيق مكتبة من Android لعرض الرموز التعبيرية (EmojiCompat). عند فتح التطبيق، وحتى قبل موافقتك، قد تطلب هذه المكتبة خط الرموز التعبيرية من خدمة خطوط على هاتفك. وتذكر وثائق Google أن هذا الطلب يُرسل، على الهواتف التي بها Google Play services، إلى Google Play services عند تشغيل التطبيق، وأن Google Play services تسجّله. الطلب نص ثابت لا يتضمن رسائلك أو أسماء المرسلين أو أسماء المحادثات، لكن الخدمة قد تستطيع معرفة أنه جاء من DeletePeek. وقد تنزّل الخدمة الخط من الإنترنت. وتسري سياسات الجهة التي تقدم الخدمة.</p>
+<p>لا توجد في التطبيق حسابات مستخدمين، ولم نضف إليه خدمة منفصلة للتحليلات أو لتقارير الأعطال. ويُفتح رابط سياسة الخصوصية في متصفحك، الذي يتصل بذلك الموقع وفق شروط المتصفح والموقع.</p>
+<p><strong>حماية Google Play.</strong> يمكن أن يضيف Google Play إلى نسخ التطبيق التي يوزّعها حماية تلقائية خاصة به، تشمل فحص مصدر التثبيت (Installer check): أي التحقق عند فتح التطبيق مما إذا كان قد ثُبِّت من Google Play. يمكننا تفعيل هذه الحماية للتطبيق أو إيقافها، لكن Google هي التي تقدم الفحص، وهو ليس جزءًا من الكود الذي كتبناه. وتذكر وثائق Google أن الفحص قد يحتاج أحيانًا إلى اتصال بالإنترنت. ولم نتأكد من المعلومات التي يرسلها الفحص إلى Google، إن وُجدت.</p>
+<p>وقد يعالج Google Play وAndroid أيضًا معلومات عن جهازك أو عن التثبيت وفق سياسات Google. ولا نتحكم في طريقة قيام Google بذلك.</p>
+<p><strong>تقارير Google Play.</strong> قد يعرض لنا Google Play إحصائيات عن التطبيق، مثل عدد مرات التثبيت حسب الدولة أو طراز الجهاز أو إصدار Android، وتقارير الأعطال. وتذكر وثائق Google أن تقارير الأعطال تأتي من أجهزة وافق مستخدموها على مشاركة بيانات الاستخدام والتشخيص. وتجمع Google هذه المعلومات وفق سياساتها. ولا تأتي من خدمة تقارير أضفناها إلى التطبيق، ولا نضيف إليها رسائلك المحفوظة أو أسماء المرسلين أو أسماء المحادثات.</p>
+<h2>6. المشاركة</h2>
+<p><strong>رسائلك المحفوظة.</strong> لا يرسل DeletePeek نصوص الرسائل المحفوظة أو أسماء المرسلين أو أسماء المحادثات إلى Google أو HerbKa Labs أو أي جهة أخرى. ولا يمررها إلى مكتبات Google للإعلانات والمشتريات، ولا يستخدمها للإعلانات. ولا يوجد في التطبيق زر لمشاركتها أو تصديرها.</p>
+<p><strong>اتصالات الأجزاء الأخرى.</strong> كما يوضح القسم 5، قد تستخدم مكتبات أخرى في التطبيق وخدمات Google الإنترنت. وإذا حدث ذلك، فهو لا يعني إرسال محتوى الرسائل المحفوظة في DeletePeek إليها: فالكود الذي كتبناه لا يعطيها هذا المحتوى لترسله. وتتعامل مكتبة الرموز التعبيرية مع النص على هاتفك لعرضه فقط، ولا يتضمن طلب الخط الخاص بها رسائلك أو أسماء المرسلين أو أسماء المحادثات.</p>
+<p><strong>البيانات التقنية.</strong> قد تتضمن هذه الاتصالات بيانات أخرى غير رسائلك المحفوظة، مثل عنوان IP، أو معلومات عن هاتفك أو عن التطبيق، أو طلب خط الرموز التعبيرية. وتتعامل الجهة التي تقدم الخدمة مع هذه البيانات وفق سياساتها. وليست لدينا قائمة كاملة بها.</p>
+<p>وتستند هذه العبارات، مثل عبارات القسم 5، إلى مراجعتنا لكود التطبيق وإعداداته.</p>
+<p>إذا راسلتنا بالبريد الإلكتروني، فإننا نتلقى عنوان بريدك وما تكتبه، ونستخدمه للرد عليك. ونحتفظ برسائل الدعم لمدة تصل إلى 12 شهرًا بعد آخر رد منا، ثم نحذفها. ويمكنك أن تطلب منا حذفها قبل ذلك. من فضلك لا ترسل إلينا رسائل محفوظة أو معلومات عن أشخاص آخرين.</p>
+<h2>7. مدة الاحتفاظ بالمعلومات</h2>
+<p>عند تثبيت جديد، يبدأ إعداد «الاحتفاظ بالرسائل لمدة» عند <strong>30 يومًا</strong>. ويمكنك اختيار 7 أو 30 أو 90 يومًا، أو «حتى أحذفها بنفسي». وإذا حدّثت التطبيق من إصدار سابق، يبقى إعدادك المحفوظ كما كان؛ وإذا لم يوجد إعداد محفوظ، تبقى الرسائل حتى تحذفها بنفسك.</p>
+<p>تُحسب المدة من وقت حفظ DeletePeek للرسالة. ولا تُحذف الرسائل المنتهية مدتها في الخلفية، بل في المرة التالية التي تفتح فيها التطبيق بعد إغلاقه، وعند تغيير هذا الإعداد. والعودة إلى التطبيق وهو ما زال مفتوحًا في الخلفية قد لا تحذفها. ولذلك قد تبقى الرسالة أكثر من المدة التي اخترتها.</p>
+<p>بعد حذف رسالة، بواسطتك أو بسبب انتهاء المدة، يحتفظ التطبيق ببصمتها وبصمة محادثتها ووقت الحذف ووقت آخر تطابق، حتى لا تُحفظ الرسالة نفسها مرة أخرى من إشعار ما زال ظاهرًا. لا يحتوي هذا السجل على نص الرسالة أو الأسماء أو أرقام الهواتف في صورة مقروءة. والبصمات ليست تشفيرًا: من يصل إلى هذا السجل قد يستطيع اختبار تخمين، مثل رقم هاتف، بمقارنته به. ويُحتفظ بالسجل 180 يومًا على الأقل بعد الحذف أو بعد آخر تطابق، أيهما أحدث. ثم يُحذف في أول عملية تنظيف بعد ذلك: عند فتح التطبيق بعد إغلاقه، أو عند تغيير إعداد مدة الاحتفاظ. ولا تعمل عملية التنظيف هذه في الخلفية، ولذلك قد يبقى السجل مدة أطول إذا لم تفتح التطبيق.</p>
+<h2>8. اختياراتك وكيفية حذف المعلومات</h2>
+<ul>
+<li><strong>حذف رسالة واحدة:</strong> افتح المحادثة، واضغط مطوّلًا على الرسالة، ثم «حذف الرسالة».</li>
+<li><strong>حذف محادثة:</strong> افتح المحادثة، ثم قائمتها، ثم «حذف المحادثة».</li>
+<li><strong>حذف كل المحفوظ:</strong> الإعدادات، ثم «حذف كل الرسائل والمحادثات». وتبقى البصمات المذكورة في القسم 7 وإعداداتك. والحذف لا يوقف الحفظ: تستمر الرسائل الجديدة في الحفظ ما دامت موافقتك سارية والوصول إلى الإشعارات مفعّلًا.</li>
+<li>بعد أي من عمليات الحذف الثلاث هذه، قد تبقى أسماء المرسلين وأوقات الرسائل وبصمات الرسائل من آخر مقارنة لإشعارات المحادثة في ذاكرة التطبيق المؤقتة، إلى أن يُزال ذلك الإشعار أو يتوقف التطبيق عن العمل. ولا تتضمن نص الرسالة، ولا تُكتب هذه النسخة المؤقتة في مساحة تخزين الهاتف.</li>
+<li><strong>سحب موافقتك:</strong> الإعدادات، ثم «سحب الموافقة». يتوقف DeletePeek عن حفظ الرسائل الجديدة. ولحفظ الرسائل مرة أخرى، يجب أن تراجع الشرح وتوافق من جديد داخل التطبيق. ولا يوقف سحب الموافقة الوصول إلى الإشعارات: يستمر Android في تمرير الإشعارات إلى DeletePeek، دون أن يحفظ منها شيئًا، إلى أن توقف الصلاحية من إعدادات Android.</li>
+<li><strong>إيقاف الوصول إلى الإشعارات:</strong> من إعدادات Android. يتوقف Android عن تمرير الإشعارات إلى DeletePeek. ولا يسحب ذلك موافقتك: إذا فعّلت الصلاحية مرة أخرى، يُستأنف الحفظ، وقد يشمل رسائل ما زالت ظاهرة في إشعارات WhatsApp.</li>
+<li>بعد أي من هاتين الخطوتين، تبقى الرسائل المحفوظة من قبل حتى تحذفها أو تنتهي مدتها.</li>
+<li><strong>إزالة كل بيانات التطبيق، بما فيها البصمات والإعدادات:</strong> امسح مساحة تخزين DeletePeek من إعدادات Android، أو أزل تثبيت التطبيق.</li>
+</ul>
+<p>الحذف من DeletePeek لا يحذف أي شيء من WhatsApp. ولا يرسل إلينا DeletePeek نسخة من رسائلك المحفوظة، ولذلك لا يمكننا الاطلاع عليها أو استعادتها أو حذفها من هاتفك نيابةً عنك.</p>
+<p>إذا تعذّر حفظ سحب موافقتك، بسبب امتلاء مساحة التخزين مثلًا، يُعلمك التطبيق ويحاول إيقاف قارئ الإشعارات الخاص به. وإذا تعذّر ذلك أيضًا، يطلب منك إيقاف الوصول إلى الإشعارات بنفسك.</p>
+<h2>9. العمر</h2>
+<p>DeletePeek موجّه لمن هم في عمر 18 عامًا فأكثر. ولا يسألك التطبيق عن عمرك ولا يتحقق منه.</p>
+<p>يُرجى الالتزام بمتطلبات العمر التي تنطبق عليك لاستخدام Android وGoogle Play وWhatsApp، وبالقوانين السارية في مكان إقامتك.</p>
+<h2>10. التعديلات على هذه السياسة</h2>
+<p>سنحدّث هذه السياسة قبل أي إصدار يعرض إعلانات أو يتيح مشتريات أو يغيّر طريقة التعامل مع المعلومات. وإذا لزم إفصاح جديد أو موافقة جديدة، فسيطلبها التطبيق.</p>
+<h2>11. التواصل</h2>
+<p>HerbKa Labs: ‏<a href="mailto:herbkalabs.support@gmail.com" dir="ltr">herbkalabs.support@gmail.com</a></p>
+<p>DeletePeek تطبيق مستقل، وغير تابع لـ WhatsApp أو Meta ولا معتمد منهما ولا مرتبط بهما.</p>
 </section>
 </article>
 <footer>© HerbKa Labs · DeletePeek</footer>
